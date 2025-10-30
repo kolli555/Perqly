@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Benefits & Reimbursements | PerQly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Benefits & Reimbursement Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#reimbursements">Reimbursements</a></li>
+                <li><a href="#status-check">Check Status</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="intro" class="hero">
+        <h2>Welcome to the PerQly Employee Support Portal</h2>
+        <p>Your one-stop destination to manage benefits and claim reimbursements easily.</p>
+        <a href="#reimbursements" class="btn">Submit a Claim</a>
+    </section>
+
+    <section id="benefits">
+        <h2>Employee Benefits</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Health Insurance</h3>
+                <p>Comprehensive health coverage for employees and dependents.</p>
+            </div>
+            <div class="card">
+                <h3>Travel Allowance</h3>
+                <p>Reimbursement for official travel and accommodation expenses.</p>
+            </div>
+            <div class="card">
+                <h3>Education Assistance</h3>
+                <p>Support for skill development and higher studies programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reimbursements">
+        <h2>Submit a Reimbursement</h2>
+        <form id="claimForm">
+            <label for="name">Employee Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="type">Reimbursement Type:</label>
+            <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="travel">Travel</option>
+                <option value="medical">Medical</option>
+                <option value="education">Education</option>
+            </select>
+
+            <label for="amount">Amount (₹):</label>
+            <input type="number" id="amount" name="amount" required>
+
+            <label for="file">Upload Receipt:</label>
+            <input type="file" id="file" name="file" accept="image/*,application/pdf" required>
+
+            <button type="submit" class="btn">Submit Claim</button>
+        </form>
+        <div id="msg" class="claim-card hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="status-check">
+        <h2>Track Your Reimbursement</h2>
+        <form id="statusForm">
+            <label for="claimId">Claim ID:</label>
+            <input type="text" 
+                   id="claimId" 
+                   name="claimId"
+                   placeholder="Enter your Claim ID (e.g., CLM123456)" 
+                   pattern="CLM\d{6}"
+                   title="Please enter a valid Claim ID (Format: CLM followed by 6 digits)"
+                   required>
+
+            <button type="submit" class="btn">Check Status</button>
+        </form>
+        <div id="statusResult" class="claim-card hidden" role="status" aria-live="polite"></div>
+        
+    </section>
+
+    <footer>
+        <p>© 2025 PerQly Employee Portal</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
